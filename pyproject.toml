@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "music-organizer"
+version = "1.0.0"
+description = "自动整理音乐文件的CLI工具"
+authors = ["PerryLink <novelnexusai@outlook.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{include = "music_organizer", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+mutagen = "^1.47.0"
+rich = "^13.7.0"
+click = "^8.1.7"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+black = "^23.12.0"
+ruff = "^0.1.9"
+
+[tool.poetry.scripts]
+music-organizer = "music_organizer.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
