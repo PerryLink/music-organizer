@@ -11,7 +11,7 @@ def sanitize_filename(name: str) -> str:
 
     # 移除非法字符
     illegal_chars = r'[<>:"/\\|?*]'
-    cleaned = re.sub(illegal_chars, '_', name)
+    cleaned = re.sub(illegal_chars, "_", name)
 
     # 移除前后空格
     cleaned = cleaned.strip()
@@ -28,24 +28,20 @@ def parse_filename(filename: str) -> dict:
     stem = Path(filename).stem
 
     # 尝试常见格式: "Artist - Title"
-    if ' - ' in stem:
-        parts = stem.split(' - ', 1)
+    if " - " in stem:
+        parts = stem.split(" - ", 1)
         return {
-            'artist': parts[0].strip(),
-            'title': parts[1].strip(),
-            'album': 'Unknown Album'
+            "artist": parts[0].strip(),
+            "title": parts[1].strip(),
+            "album": "Unknown Album",
         }
 
-    return {
-        'artist': 'Unknown Artist',
-        'title': stem,
-        'album': 'Unknown Album'
-    }
+    return {"artist": "Unknown Artist", "title": stem, "album": "Unknown Album"}
 
 
 def format_size(bytes_size: int) -> str:
     """格式化文件大小显示"""
-    for unit in ['B', 'KB', 'MB', 'GB']:
+    for unit in ["B", "KB", "MB", "GB"]:
         if bytes_size < 1024.0:
             return f"{bytes_size:.1f} {unit}"
         bytes_size /= 1024.0

@@ -9,14 +9,20 @@ from .core import MusicOrganizer
 
 
 @click.command()
-@click.argument('source_dir', type=click.Path(exists=True, file_okay=False, path_type=Path))
-@click.argument('target_dir', type=click.Path(path_type=Path), required=False)
-@click.option('--dry-run', is_flag=True, help='预览模式,不实际移动文件')
-@click.option('--copy', is_flag=True, help='复制文件而不是移动')
-@click.option('--recursive', '-r', is_flag=True, help='递归扫描子文件夹')
-@click.option('--extensions', default='.mp3,.flac,.m4a,.ogg,.wav', help='文件扩展名(逗号分隔)')
-@click.option('--handle-missing', type=click.Choice(['skip', 'unknown', 'filename']),
-              default='unknown', help='处理缺失标签的策略')
+@click.argument(
+    "source_dir", type=click.Path(exists=True, file_okay=False, path_type=Path)
+)
+@click.argument("target_dir", type=click.Path(path_type=Path), required=False)
+@click.option("--dry-run", is_flag=True, help="预览模式,不实际移动文件")
+@click.option("--copy", is_flag=True, help="复制文件而不是移动")
+@click.option("--recursive", "-r", is_flag=True, help="递归扫描子文件夹")
+@click.option("--extensions", default=".mp3,.flac,.m4a,.ogg,.wav", help="文件扩展名(逗号分隔)")
+@click.option(
+    "--handle-missing",
+    type=click.Choice(["skip", "unknown", "filename"]),
+    default="unknown",
+    help="处理缺失标签的策略",
+)
 @click.version_option(version=__version__)
 def main(source_dir, target_dir, dry_run, copy, recursive, extensions, handle_missing):
     """
@@ -36,22 +42,22 @@ def main(source_dir, target_dir, dry_run, copy, recursive, extensions, handle_mi
 
     # 设置目标目录
     if target_dir is None:
-        target_dir = source_dir / 'organized'
+        target_dir = source_dir / "organized"
 
     # 解析扩展名（统一小写并补齐前导点）
     ext_list = set()
-    for ext in extensions.split(','):
-        ext = ext.strip().lstrip('.').lower()
+    for ext in extensions.split(","):
+        ext = ext.strip().lstrip(".").lower()
         if ext:
-            ext_list.add(f'.{ext}')
+            ext_list.add(f".{ext}")
 
     # 配置选项
     options = {
-        'dry_run': dry_run,
-        'copy': copy,
-        'recursive': recursive,
-        'extensions': ext_list,
-        'handle_missing': handle_missing
+        "dry_run": dry_run,
+        "copy": copy,
+        "recursive": recursive,
+        "extensions": ext_list,
+        "handle_missing": handle_missing,
     }
 
     try:
@@ -64,5 +70,5 @@ def main(source_dir, target_dir, dry_run, copy, recursive, extensions, handle_mi
         raise
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
